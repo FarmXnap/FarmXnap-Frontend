@@ -140,6 +140,14 @@ export function WalletTopup() {
       return;
     }
 
+    const trimmedAmount = amount.trim();
+    const numericAmount = Number(trimmedAmount);
+
+    if (!trimmedAmount || Number.isNaN(numericAmount) || numericAmount <= 0) {
+      setError("Please enter a valid amount greater than 0.");
+      return;
+    }
+
     setError(null);
 
     mutation.mutate(initializeTopupLink);
